@@ -35,7 +35,7 @@ a Neon Postgres database. The Vercel serverless function at `api/state.ts` handl
 
 ### Database Schema
 
-The schema is created automatically on first request by `api/db.ts`:
+The schema is created automatically on first request by `api/state.ts`:
 
 - Table `app_state` stores the entire application state as JSONB columns keyed by a single row (`id = 1`).
 

@@ -1,4 +1,4 @@
-import { query, ensureSchema } from './db';
+import { Pool } from '@neondatabase/serverless';
 import type { IncomingMessage, ServerResponse } from 'http';
 import {
   INITIAL_USER_PROFILE,
@@ -11,6 +11,28 @@ import {
 export const config = {
   runtime: 'nodejs',
 };
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+});
+
+async function query(text: string, params?: unknown[]) {
+  return pool.query(text, params);
+}
+
+async function ensureSchema() {
+  await query(`
+    CREATE TABLE IF NOT EXISTS app_state (
+      id SMALLINT PRIMARY KEY,
+      user_profile JSONB NOT NULL,
+      scenarios JSONB NOT NULL,
+      sentences JSONB NOT NULL,
+      quiz_questions JSONB NOT NULL,
+      flashcards JSONB NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+  `);
+}
 
 const STATE_ID = 1;
 
