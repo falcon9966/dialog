@@ -25,6 +25,7 @@ import {
 import { fetchState, saveState } from './utils/api';
 import { Sidebar } from './components/Sidebar';
 import { TopAppBar } from './components/TopAppBar';
+import { LoginView } from './components/LoginView';
 import { DashboardView } from './components/DashboardView';
 import { LearningHubView } from './components/LearningHubView';
 import { TestingZoneView } from './components/TestingZoneView';
@@ -36,6 +37,14 @@ import { SettingsModal } from './components/SettingsModal';
 import { SupportModal } from './components/SupportModal';
 
 export default function App() {
+  // Login gate state
+  const [loginCode, setLoginCode] = useState<string | null>(() =>
+    localStorage.getItem('english-lab-login-code')
+  );
+  const [loginRole, setLoginRole] = useState<'admin' | 'user'>(
+    () => (localStorage.getItem('english-lab-login-role') as 'admin' | 'user') || 'user'
+  );
+
   // Local persistence states
   const [activeTab, setActiveTab] = useState<TabType>('dashboard');
   const [activeSubTab, setActiveSubTab] = useState<SubTabType>('lessons');
@@ -218,6 +227,25 @@ export default function App() {
     });
   };
 
+  const handleLogin = (code: string, role: 'admin' | 'user' = 'user') => {
+    localStorage.setItem('english-lab-login-code', code);
+    localStorage.setItem('english-lab-login-role', role);
+    setLoginCode(code);
+    setLoginRole(role);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('english-lab-login-code');
+    localStorage.removeItem('english-lab-login-role');
+    setLoginCode(null);
+    setLoginRole('user');
+    setActiveTab('dashboard');
+  };
+
+  if (!loginCode) {
+    return <LoginView onLogin={handleLogin} />;
+  }
+
   return (
     <div className="bg-[#fff8f1] text-[#1e1b17] min-h-screen flex font-sans antialiased overflow-x-hidden">
       {/* Sidebar Navigation */}
@@ -236,6 +264,7 @@ export default function App() {
         onStartReview={() => setActiveTab('srs_review')}
         isMobileOpen={isMobileMenuOpen}
         setIsMobileOpen={setIsMobileMenuOpen}
+        isAdmin={loginRole === 'admin'}
       />
 
       {/* Main Content Area */}
@@ -302,7 +331,7 @@ export default function App() {
             <AnalyticsView userProfile={userProfile} />
           )}
 
-          {activeTab === 'admin' && (
+          {activeTab === 'admin' && loginRole === 'admin' && (
             <AdminView
               scenarios={scenarios}
               sentences={sentences}
@@ -338,6 +367,7 @@ export default function App() {
           setUserProfile((prev) => ({ ...prev, ...updated }))
         }
         onResetData={handleResetData}
+        onLogout={handleLogout}
       />
 
       <SupportModal

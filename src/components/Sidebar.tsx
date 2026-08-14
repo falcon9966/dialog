@@ -20,6 +20,7 @@ interface SidebarProps {
   onStartReview: () => void;
   isMobileOpen: boolean;
   setIsMobileOpen: (open: boolean) => void;
+  isAdmin: boolean;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -29,6 +30,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onStartReview,
   isMobileOpen,
   setIsMobileOpen,
+  isAdmin,
 }) => {
   const navItems = [
     {
@@ -56,11 +58,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'Analytics',
       icon: BarChart3,
     },
-    {
-      id: 'admin' as TabType,
-      label: 'Admin',
-      icon: ShieldCheck,
-    },
+    ...(isAdmin
+      ? [
+          {
+            id: 'admin' as TabType,
+            label: 'Admin',
+            icon: ShieldCheck,
+          },
+        ]
+      : []),
   ];
 
   const handleNavClick = (tabId: TabType) => {

@@ -81,6 +81,15 @@ export interface FlashcardItem {
   stage: 'short' | 'medium' | 'long';
 }
 
+export interface AccessCode {
+  code: string;
+  role: 'admin' | 'user';
+  status: 'active' | 'revoked';
+  created_at: string;
+  used_at: string | null;
+  revoked_at: string | null;
+}
+
 export interface AnalyticsData {
   weeklyActivity: { day: string; sentences: number; minutes: number }[];
   retentionRate: number;

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { UserProfile, MasteryLevel } from '../types';
-import { X, Settings, Volume2, Globe, Shield, RefreshCw } from 'lucide-react';
+import { X, Settings, Volume2, Globe, Shield, RefreshCw, LogOut } from 'lucide-react';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -8,6 +8,7 @@ interface SettingsModalProps {
   userProfile: UserProfile;
   onUpdateProfile: (updated: Partial<UserProfile>) => void;
   onResetData: () => void;
+  onLogout: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -16,6 +17,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   userProfile,
   onUpdateProfile,
   onResetData,
+  onLogout,
 }) => {
   const [name, setName] = useState(userProfile.name);
   const [level, setLevel] = useState<MasteryLevel>(userProfile.level);
@@ -100,6 +102,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Reset Curriculum to Default Data</span>
+            </button>
+          </div>
+
+          <div className="pt-2 border-t border-[#eee7e0]">
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm('確定要登出嗎？登出後需重新輸入登入碼。')) {
+                  onLogout();
+                  onClose();
+                }
+              }}
+              className="text-xs text-[#a33818] hover:underline flex items-center gap-1.5 font-semibold cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>登出 / Log Out</span>
             </button>
           </div>
         </div>
