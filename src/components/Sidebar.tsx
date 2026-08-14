@@ -11,6 +11,7 @@ import {
   Settings,
   LifeBuoy,
   User,
+  LogOut,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -21,6 +22,7 @@ interface SidebarProps {
   isMobileOpen: boolean;
   setIsMobileOpen: (open: boolean) => void;
   isAdmin: boolean;
+  onLogout: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -31,6 +33,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isMobileOpen,
   setIsMobileOpen,
   isAdmin,
+  onLogout,
 }) => {
   const navItems = [
     {
@@ -172,6 +175,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           >
             <LifeBuoy className="w-4 h-4 text-[#8b716a]" />
             <span>Support</span>
+          </button>
+          <button
+            id="nav-logout"
+            onClick={() => {
+              if (window.confirm('確定要登出嗎？登出後需重新輸入登入碼。')) {
+                onLogout();
+              }
+            }}
+            className="flex items-center gap-3.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors text-left text-[#a33818] hover:bg-[#ffdad6]"
+          >
+            <LogOut className="w-4 h-4 text-[#a33818]" />
+            <span>登出 / Log Out</span>
           </button>
         </div>
       </aside>

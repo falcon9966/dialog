@@ -265,6 +265,7 @@ export default function App() {
         isMobileOpen={isMobileMenuOpen}
         setIsMobileOpen={setIsMobileMenuOpen}
         isAdmin={loginRole === 'admin'}
+        onLogout={handleLogout}
       />
 
       {/* Main Content Area */}
