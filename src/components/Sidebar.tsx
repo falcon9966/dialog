@@ -109,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Navigation Tabs */}
-        <nav className="flex flex-col gap-1.5 flex-grow">
+        <nav className="flex flex-col gap-1.5 flex-grow min-h-0 overflow-y-auto pr-0.5 scrollbar-thin">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -165,18 +165,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>Settings</span>
           </button>
           <button
-            id="nav-support"
-            onClick={() => handleNavClick('support')}
-            className={`flex items-center gap-3.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors text-left ${
-              activeTab === 'support'
-                ? 'text-[#a33818] font-bold bg-[#f9f3eb]'
-                : 'text-[#58423c] hover:bg-[#eee7e0]'
-            }`}
-          >
-            <LifeBuoy className="w-4 h-4 text-[#8b716a]" />
-            <span>Support</span>
-          </button>
-          <button
             id="nav-logout"
             onClick={() => {
               if (window.confirm('確定要登出嗎？登出後需重新輸入登入碼。')) {
@@ -187,6 +175,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           >
             <LogOut className="w-4 h-4 text-[#a33818]" />
             <span>登出 / Log Out</span>
+          </button>
+          <button
+            id="nav-support"
+            onClick={() => handleNavClick('support')}
+            className={`flex items-center gap-3.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors text-left ${
+              activeTab === 'support'
+                ? 'text-[#a33818] font-bold bg-[#f9f3eb]'
+                : 'text-[#58423c] hover:bg-[#eee7e0]'
+            }`}
+          >
+            <LifeBuoy className="w-4 h-4 text-[#8b716a]" />
+            <span>Support</span>
           </button>
         </div>
       </aside>
