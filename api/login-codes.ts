@@ -8,7 +8,7 @@ export const config = {
 };
 
 const SEED_CODES = readFileSync(
-  fileURLToPath(new URL('./login-codes.txt', import.meta.url)),
+  fileURLToPath(new URL('./login-codes-seed.txt', import.meta.url)),
   'utf-8'
 )
   .split('\n')
