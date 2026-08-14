@@ -112,6 +112,10 @@ export default async function handler(
     sendJSON(res, 405, { error: 'Method not allowed' });
   } catch (err) {
     console.error(err);
-    sendJSON(res, 500, { error: 'Internal server error' });
+    sendJSON(res, 500, {
+      error: 'Internal server error',
+      message: err instanceof Error ? err.message : String(err),
+      hasDbUrl: Boolean(process.env.DATABASE_URL),
+    });
   }
 }
