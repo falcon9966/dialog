@@ -1,16 +1,16 @@
 import { Pool } from '@neondatabase/serverless';
 import type { IncomingMessage, ServerResponse } from 'http';
-import {
-  INITIAL_USER_PROFILE,
-  INITIAL_SCENARIOS,
-  INITIAL_SENTENCES,
-  INITIAL_QUIZ_QUESTIONS,
-  INITIAL_FLASHCARDS,
-} from '../src/data/initialData';
+import seed from './seed.json';
 
 export const config = {
   runtime: 'nodejs',
 };
+
+const INITIAL_USER_PROFILE = seed.userProfile;
+const INITIAL_SCENARIOS = seed.scenarios;
+const INITIAL_SENTENCES = seed.sentences;
+const INITIAL_QUIZ_QUESTIONS = seed.quiz;
+const INITIAL_FLASHCARDS = seed.flashcards;
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
