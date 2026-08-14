@@ -1,6 +1,11 @@
 import { Pool } from '@neondatabase/serverless';
 import type { IncomingMessage, ServerResponse } from 'http';
-import seed from './seed.json';
+import { readFileSync } from 'fs';
+import { fileURLToPath } from 'url';
+
+const seed = JSON.parse(
+  readFileSync(fileURLToPath(new URL('./seed.json', import.meta.url)), 'utf-8')
+);
 
 export const config = {
   runtime: 'nodejs',
